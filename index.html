@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Question</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #c9a0dc;
+            overflow: hidden; /* Prevents scrollbars when button gets huge */
+        }
+
+        h1 { margin-bottom: 20px; transition: opacity 0.3s; }
+
+        .button-container { display: flex; gap: 20px; align-items: center; }
+
+        #yesBtn {
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            z-index: 10; /* Keeps it above everything else */
+        }
+
+        #noBtn {
+            padding: 10px 25px;
+            font-size: 16px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* The Pop-up Note */
+        #note {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 30px;
+            background: white;
+            border: 2px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">are you real</h1>
+
+    <div class="button-container">
+        <button id="yesBtn" onclick="showNote()">Yes</button>
+        <button id="noBtn" onclick="makeYesBigger()">No</button>
+    </div>
+
+    <div id="note">
+        <h2>fuck you</h2>
+        <p id="typedText"></p>
+        <button onclick="location.reload()">Restart</button>
+    </div>
+
+    <script>
+        let scale = 1;
+        let fontSize = 16;
+
+        function makeYesBigger() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Increase the scale and font size
+            scale += 1.5; 
+            fontSize += 10;
+
+            yesBtn.style.transform = `scale(${scale})`;
+            yesBtn.style.fontSize = fontSize + 'px';
+
+            // Gradually fade out the "No" button and the question
+            if (scale > 5) {
+                noBtn.style.opacity = '0';
+                document.getElementById('question').style.opacity = '0';
+            }
+        }
+
+        function showNote() {
+            document.getElementById('note').style.display = 'block';
+            typeWriter("i love you");
+        }
+
+        function typeWriter(text) {
+            let i = 0;
+            const speed = 50; 
+            const target = document.getElementById("typedText");
+            target.innerHTML = ""; // Clear existing text
+            
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
